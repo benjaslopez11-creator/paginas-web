@@ -166,11 +166,12 @@
       gsap.to('.hero-title', { x: nx * 18, y: ny * 10, duration: 1.4, ease: 'power3.out' });
     });
     const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=140%', pin: true, scrub: 1, invalidateOnRefresh: true } });
-    tl.to(media, { scale: 9, x: () => shift.x, y: () => shift.y, ease: 'power2.in', duration: 1 }, 0)
-      .to('.hero-title .ln > span', { yPercent: -60, opacity: 0, filter: 'blur(14px)', stagger: 0.04, duration: 0.35, ease: 'power1.in' }, 0)
-      .to(['.hero-eyebrow', '.hero-foot', '.scroll-cue'], { opacity: 0, y: -30, duration: 0.25 }, 0)
-      .to('.hero-shade', { opacity: 0, duration: 0.4 }, 0.1)
-      .to(fade, { opacity: 1, duration: 0.3, ease: 'none' }, 0.7);
+    const ir = { immediateRender: false };
+    tl.fromTo(media, { scale: 1, x: 0, y: 0 }, { scale: 9, x: () => shift.x, y: () => shift.y, ease: 'power2.in', duration: 1, ...ir }, 0)
+      .fromTo('.hero-title .ln > span', { yPercent: 0, rotateX: 0, opacity: 1, filter: 'blur(0px)' }, { yPercent: -60, opacity: 0, filter: 'blur(14px)', stagger: 0.04, duration: 0.35, ease: 'power1.in', ...ir }, 0)
+      .fromTo(['.hero-eyebrow', '.hero-foot', '.scroll-cue'], { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.25, ...ir }, 0)
+      .fromTo('.hero-shade', { opacity: 1 }, { opacity: 0, duration: 0.4, ...ir }, 0.1)
+      .fromTo(fade, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'none', ...ir }, 0.7);
   }
 
   /* ---------- Historia ---------- */
