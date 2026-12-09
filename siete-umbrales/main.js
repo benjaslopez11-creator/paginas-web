@@ -168,8 +168,10 @@
     const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=140%', pin: true, scrub: 1, invalidateOnRefresh: true } });
     const ir = { immediateRender: false };
     tl.fromTo(media, { scale: 1, x: 0, y: 0 }, { scale: 9, x: () => shift.x, y: () => shift.y, ease: 'power2.in', duration: 1, ...ir }, 0)
-      .fromTo('.hero-title .ln > span', { yPercent: 0, rotateX: 0, opacity: 1, filter: 'blur(0px)' }, { yPercent: -60, opacity: 0, filter: 'blur(14px)', stagger: 0.04, duration: 0.35, ease: 'power1.in', ...ir }, 0)
-      .fromTo(['.hero-eyebrow', '.hero-foot', '.scroll-cue'], { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.25, ...ir }, 0)
+      // El scroll mueve los contenedores (.ln, .hero-eb, .hero-foot); la entrada mueve lo de dentro.
+      // Así nunca animan la misma propiedad del mismo elemento y no se pisan.
+      .fromTo('.hero-title .ln', { yPercent: 0, opacity: 1, filter: 'blur(0px)' }, { yPercent: -60, opacity: 0, filter: 'blur(14px)', stagger: 0.04, duration: 0.35, ease: 'power1.in', ...ir }, 0)
+      .fromTo(['.hero-eb', '.hero-foot', '.scroll-cue'], { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.25, ...ir }, 0)
       .fromTo('.hero-shade', { opacity: 1 }, { opacity: 0, duration: 0.4, ...ir }, 0.1)
       .fromTo(fade, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'none', ...ir }, 0.7);
   }
