@@ -131,9 +131,12 @@ em { font-style: italic; }
 .nav__toggle span:last-child { top: 27px; }
 .nav__toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
 .nav__toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-.menu { position: fixed; inset: 84px 0 0; background: var(--ink-950); display: flex; flex-direction: column; padding: 40px var(--gutter); gap: 6px; }
+.menu { position: fixed; inset: 0; z-index: 49; background: var(--ink-950); padding: 112px var(--gutter) 40px; overflow-y: auto; overscroll-behavior: contain; }
 .menu[hidden] { display: none; }
-.menu a { font: 500 2.2rem/1.3 var(--serif); text-decoration: none; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.menu nav { display: flex; flex-direction: column; }
+.menu a { font: 500 2.1rem/1.2 var(--serif); color: var(--ivory); text-decoration: none; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.menu a.menu__cta { margin-top: 32px; border: 1px solid var(--brass); border-radius: var(--radius); color: var(--brass-2); font: 500 16px/1 var(--sans); text-align: center; padding: 18px; }
+.nav.is-open { background: var(--ink-950); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: var(--line); }
 
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; perspective: 1400px; }
@@ -332,7 +335,7 @@ section { position: relative; }
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .nav__inner { height: 72px; gap: 16px; }
-  .menu { inset: 72px 0 0; }
+  .menu { padding-top: 96px; }
   .nav__cta { display: none; }
   .brand__name { font-size: 19px; }
   .brand__mark { width: 40px; height: 40px; font-size: 15px; }

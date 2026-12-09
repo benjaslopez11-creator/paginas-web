@@ -51,6 +51,8 @@
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Abrir menú');
     menu.hidden = true;
+    nav.classList.remove('is-open');
+    document.body.style.overflow = '';
     lenis && lenis.start();
   }
   toggle.addEventListener('click', () => {
@@ -59,7 +61,9 @@
     toggle.setAttribute('aria-expanded', 'true');
     toggle.setAttribute('aria-label', 'Cerrar menú');
     menu.hidden = false;
-    nav.classList.add('is-solid');
+    nav.classList.add('is-solid', 'is-open');
+    nav.classList.remove('is-hidden');
+    document.body.style.overflow = 'hidden';
     lenis && lenis.stop();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
