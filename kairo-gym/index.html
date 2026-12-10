@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAIRO · El gimnasio que te cambia · Polanco, CDMX</title>
+<meta name="description" content="KAIRO es un club de alto rendimiento en Polanco, Ciudad de México: tres pisos de fuerza, cardio con vista a Reforma, box, spa de recuperación y rooftop. Tu primer día es gratis.">
+<meta name="theme-color" content="#0b0a09">
+<meta property="og:title" content="KAIRO Athletic Club · Polanco, CDMX">
+<meta property="og:description" content="Entra, recorre el club piso por piso y reclama tu primer día gratis.">
+<meta property="og:image" content="img/fachada.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0a09'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='38' fill='%23e8b25f'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=Fraunces:ital,opsz,wght@1,9..144,300..600&family=DM+Sans:opsz,wght@9..40,300..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/fachada.webp">
+<style>
+:root{
+  --ink:#0b0a09;          /* noche */
+  --coal:#151311;         /* grafito cálido */
+  --coal-2:#1d1a17;
+  --line:rgba(255,236,210,.12);
+  --text:#f4ede3;
+  --muted:#b9ad9e;
+  --amber:#e8b25f;        /* LED ámbar */
+  --amber-hi:#ffd28a;
+
+  --cool:#7fb2e0;         /* toque frío */
+  --radius:14px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --wrap:min(1240px, 100% - clamp(40px, 8vw, 128px));
+  --display:"Big Shoulders Display", Impact, sans-serif;
+  --serif:"Fraunces", Georgia, serif;
+  --body:"DM Sans", system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--ink);color:var(--text);-webkit-font-smoothing:antialiased}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;font:400 16px/1.6 var(--body);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--amber);color:var(--ink)}
+.skip{position:fixed;left:16px;top:-60px;z-index:100;background:var(--amber);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+:focus-visible{outline:2px solid var(--amber-hi);outline-offset:3px;border-radius:6px}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:18px max(20px, calc((100% - 1240px)/2));
+  background:linear-gradient(to bottom, rgba(11,10,9,.75), rgba(11,10,9,0));transition:background .4s, padding .4s}
+.nav.solid{background:rgba(11,10,9,.82);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);padding-block:12px;border-bottom:1px solid var(--line)}
+.mark{font:800 26px/1 var(--display);letter-spacing:.32em;text-decoration:none;display:flex;align-items:center;gap:12px}
+.mark i{display:block;width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px 3px rgba(232,178,95,.6)}
+.nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+.nav ul a{font-size:14px;letter-spacing:.06em;text-decoration:none;color:var(--muted);position:relative;padding:6px 0;transition:color .25s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav ul a:hover{color:var(--text)}
+.nav ul a:hover::after{transform:scaleX(1)}
+
+/* ---------- BUTTONS ---------- */
+.btn{--bg:var(--amber);--fg:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid transparent;
+  background:var(--bg);color:var(--fg);font:700 14px/1 var(--body);letter-spacing:.08em;text-indent:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  box-shadow:0 0 0 rgba(232,178,95,0);transition:transform .25s var(--ease), box-shadow .3s, background .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(232,178,95,.55);background:var(--amber-hi)}
+.btn:active{transform:translateY(0) scale(.98);transition-duration:.08s}
+.btn.ghost{--bg:rgba(255,255,255,.04);--fg:var(--text);border-color:rgba(255,236,210,.28);backdrop-filter:blur(8px)}
+.btn.ghost:hover{background:rgba(255,236,210,.1);box-shadow:none;border-color:var(--amber)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- JOURNEY (scroll-driven stage) ---------- */
+.journey{position:relative;height:calc(var(--n) * 125svh + 60svh)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0;opacity:0;will-change:transform,opacity,filter}
+.layer img{width:100%;height:100%;object-fit:cover}
+.layer[data-k="0"]{opacity:1}
+.stage::after{ /* viñeta permanente */
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:5;
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 45%, rgba(0,0,0,.55) 100%),
+    linear-gradient(to top, rgba(8,7,6,.6) 0%, transparent 30%),
+    linear-gradient(to bottom, rgba(8,7,6,.5), transparent 22%);
+}
+.flash{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(60% 55% at var(--fx,50%) var(--fy,55%), rgba(255,206,140,.95), rgba(232,150,60,.35) 40%, transparent 72%)}
+.sweep{position:absolute;inset:-20% -40%;z-index:6;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(105deg, transparent 42%, rgba(255,220,170,.22) 50%, transparent 58%);transform:translateX(-30%)}
+
+.chapters{position:absolute;inset:0;z-index:10;pointer-events:none}
+.chapters{--L:max(24px, calc((100% - 1240px)/2));--R:calc(var(--L) + 130px);--T:clamp(108px, 16vh, 160px);--B:clamp(64px, 11vh, 120px)}
+.chapter{position:absolute;width:min(720px, calc(100% - 48px));opacity:0;
+  --bx:0%;--by:0%;--dx:0px;--dy:28px;--off:1;
+  transform:translate(calc(var(--bx) + var(--dx) * var(--off)), calc(var(--by) + var(--dy) * var(--off)))}
+/* sombra suave detrás de cada bloque, sigue al texto a donde vaya */
+.chapter::before{content:"";position:absolute;inset:-30% -22%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side, rgba(8,7,6,.78), rgba(8,7,6,.42) 55%, transparent)}
+.pos-bl{left:var(--L);bottom:var(--B);--dx:-36px;--dy:0px}
+.pos-tl{left:var(--L);top:var(--T);--dx:-36px;--dy:0px}
+.pos-ml{left:var(--L);top:50%;--by:-50%;--dx:-36px;--dy:0px}
+.pos-br{right:var(--R);bottom:var(--B);--dx:36px;--dy:0px}
+.pos-tr{right:var(--R);top:var(--T);--dx:36px;--dy:0px}
+.pos-mr{right:var(--R);top:50%;--by:-50%;--dx:36px;--dy:0px}
+.pos-bc{left:50%;bottom:var(--B);--bx:-50%;--dy:32px;width:min(860px, calc(100% - 48px))}
+.pos-tc{left:50%;top:var(--T);--bx:-50%;--dy:-32px;width:min(860px, calc(100% - 48px))}
+.pos-br,.pos-tr,.pos-mr{text-align:right;width:min(620px, calc(100% - 48px))}
+.pos-br .eyebrow,.pos-tr .eyebrow,.pos-mr .eyebrow{flex-direction:row-reverse}
+.chapter.pos-br p,.chapter.pos-tr p,.chapter.pos-mr p{margin-left:auto}
+.pos-br .facts,.pos-tr .facts,.pos-mr .facts,.pos-br .hero-actions,.pos-tr .hero-actions,.pos-mr .hero-actions{justify-content:flex-end}
+.pos-bc,.pos-tc{text-align:center}
+.pos-bc .eyebrow,.pos-tc .eyebrow{justify-content:center;text-indent:.34em}
+.pos-bc .eyebrow::after,.pos-tc .eyebrow::after{content:"";width:32px;height:1px;background:currentColor}
+.chapter.pos-bc p,.chapter.pos-tc p{margin-inline:auto}
+.pos-bc .facts,.pos-tc .facts,.pos-bc .hero-actions,.pos-tc .hero-actions{justify-content:center}
+.chapter.on{pointer-events:auto}
+.eyebrow{display:flex;align-items:center;gap:12px;font:700 13px/1 var(--body);letter-spacing:.34em;text-transform:uppercase;color:var(--amber);text-shadow:0 0 16px rgba(232,178,95,.35)}
+.eyebrow::before{content:"";width:32px;height:1px;background:currentColor}
+.chapter h2{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:.005em;line-height:.9;margin:18px 0 18px;font-size:clamp(52px, 7.4vw, 112px);color:#fff6ea;text-wrap:balance;text-shadow:0 4px 40px rgba(0,0,0,.55)}
+.chapter h2 em,.sec-head h2 em{display:inline-block;font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.02em;font-size:.82em;line-height:1.05;padding:0 .1em;margin:0 -.1em;
+  color:var(--amber-hi);text-shadow:0 0 28px rgba(232,178,95,.35)}
+.chapter p{margin:0;color:#efe5d8;font-size:clamp(17px, 1.35vw, 20px);line-height:1.55;max-width:46ch;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts span{font-size:13px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(11,10,9,.45);backdrop-filter:blur(8px);color:var(--text)}
+.facts b{color:var(--amber);font-weight:600}
+
+/* hero (chapter 0) */
+.hero-chapter{width:min(860px, calc(100% - 48px))}
+.hero-word{font:900 clamp(96px, 17vw, 260px)/.8 var(--display);letter-spacing:.04em;margin:26px 0 18px -.04em;white-space:nowrap;
+  text-shadow:0 6px 40px rgba(232,178,95,.3)}
+.hero-word span{display:inline-block;padding:.16em .06em .08em;margin:-.16em -.06em -.08em;background:linear-gradient(180deg,#fff4e2 10%,#e8b25f 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-title{font:300 italic clamp(24px, 2.4vw, 36px)/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 30px;color:#fff3e4;max-width:26ch;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.hero-title b{font-weight:500;color:var(--amber-hi)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.cue{position:absolute;right:max(24px, calc((100% - 1240px)/2));bottom:clamp(64px, 14vh, 150px);z-index:10;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl}
+.cue::after{content:"";width:1px;height:64px;background:linear-gradient(var(--amber), transparent);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* rail */
+.rail{position:absolute;right:max(20px, calc((100% - 1300px)/2));top:50%;transform:translateY(-50%);z-index:12;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:30px;font:500 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(244,237,227,.45);transition:color .3s}
+.rail button span{opacity:0;transform:translateX(6px);transition:opacity .3s, transform .3s var(--ease)}
+.rail button i{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:width .4s var(--ease), background .3s, box-shadow .3s}
+.rail button:hover{color:var(--text)}
+.rail button:hover span,.rail button.on span{opacity:1;transform:none}
+.rail button.on{color:var(--amber)}
+.rail button.on i{width:36px;background:var(--amber);box-shadow:0 0 12px rgba(232,178,95,.8)}
+.rail button:focus-visible{outline:2px solid var(--amber-hi)}
+.progress{position:absolute;left:0;bottom:0;height:2px;z-index:12;background:linear-gradient(90deg,var(--amber),var(--amber-hi));box-shadow:0 0 12px rgba(232,178,95,.8);transform-origin:left;transform:scaleX(0);width:100%}
+
+/* load-in: las luces se encienden */
+.boot .layer[data-k="0"] img{animation:lightsOn 2.6s var(--ease) both}
+@keyframes lightsOn{0%{filter:brightness(.15) saturate(.6);transform:scale(1.08)}60%{filter:brightness(.9) saturate(1)}100%{filter:none;transform:scale(1)}}
+.boot .hero-word span{animation:rise 1.2s var(--ease) both;animation-delay:calc(.5s + var(--i) * .07s)}
+.boot .hero-chapter .eyebrow,.boot .hero-title,.boot .hero-actions{animation:fadeUp 1s var(--ease) both}
+.boot .hero-chapter .eyebrow{animation-delay:.3s}.boot .hero-title{animation-delay:1.05s}.boot .hero-actions{animation-delay:1.25s}
+@keyframes rise{from{opacity:0;transform:translateY(60%);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- SECTIONS ---------- */
+section.block{position:relative;padding:clamp(96px, 14vh, 160px) 0;background:var(--ink)}
+.wrap{width:var(--wrap);margin-inline:auto}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+.sec-head h2{font:900 clamp(56px, 7vw, 108px)/.9 var(--display);text-transform:uppercase;letter-spacing:.005em;margin:18px 0 0;color:#fff6ea;text-wrap:balance}
+.sec-head p{color:#d9cdbd;font-size:18px;margin:0;max-width:44ch;justify-self:end}
+
+/* memberships */
+.plans{background:radial-gradient(80% 60% at 50% 0%, rgba(232,178,95,.10), transparent 70%), var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan{position:relative;display:flex;flex-direction:column;padding:32px;border-radius:var(--radius);background:linear-gradient(180deg,var(--coal-2),var(--coal));border:1px solid var(--line);transition:transform .35s var(--ease), border-color .35s, box-shadow .35s}
+.plan:hover{transform:translateY(-2px);border-color:rgba(232,178,95,.45);box-shadow:0 24px 60px -30px rgba(232,178,95,.35)}
+.plan.featured{border-color:rgba(232,178,95,.55);background:linear-gradient(180deg,#2a2219,#17130f)}
+.plan .tag{position:absolute;top:-12px;left:32px;background:var(--amber);color:var(--ink);font:700 11px/1 var(--body);letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.plan h3{font:800 34px/1 var(--display);letter-spacing:.08em;margin:0 0 6px}
+.plan .for{color:var(--muted);font-size:14px;margin:0 0 24px}
+.price{font:800 60px/1 var(--display);letter-spacing:0;margin:0;color:var(--amber)}
+.price small{font:400 15px var(--body);color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:24px 0 32px;display:grid;gap:12px;font-size:15px;color:#ddd2c4}
+.plan li{display:flex;gap:12px;align-items:flex-start}
+.plan li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:50%;background:radial-gradient(circle, var(--amber) 0 3px, transparent 4px), rgba(232,178,95,.15)}
+.plan .btn{margin-top:auto;width:100%}
+
+/* contact */
+.contact{background:linear-gradient(180deg,var(--ink),#110f0d)}
+.contact-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:stretch}
+.card{border-radius:var(--radius);background:var(--coal);border:1px solid var(--line);padding:clamp(24px, 3vw, 40px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:500;letter-spacing:.04em;color:#d8ccbd}
+input,select,textarea{width:100%;font:400 16px/1.4 var(--body);color:var(--text);background:#0f0d0b;border:1px solid rgba(255,236,210,.16);border-radius:10px;padding:13px 14px;min-height:48px;transition:border-color .25s, box-shadow .25s}
+textarea{min-height:110px;resize:vertical}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e8b25f' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(232,178,95,.18)}
+.err{color:#ff9d84;font-size:13px;min-height:0}
+.field[data-bad] input,.field[data-bad] select{border-color:#ff9d84}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,236,210,.18);font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted);transition:all .25s}
+.chips label:hover span{border-color:rgba(232,178,95,.6);color:var(--text)}
+.chips input:checked + span{background:rgba(232,178,95,.14);border-color:var(--amber);color:var(--amber-hi)}
+.chips input:focus-visible + span{outline:2px solid var(--amber-hi);outline-offset:2px}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;margin-top:6px}
+.form-foot small{color:var(--muted);font-size:13px;max-width:36ch}
+.ok{grid-column:1/-1;display:none;padding:16px 18px;border-radius:10px;background:rgba(127,178,224,.1);border:1px solid rgba(127,178,224,.35);color:#cfe3f5;font-size:15px}
+.ok.show{display:block;animation:fadeUp .5s var(--ease)}
+
+.channels{display:flex;flex-direction:column;gap:12px}
+.channel{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-decoration:none;transition:transform .3s var(--ease), border-color .3s, background .3s}
+.channel:hover{transform:translateY(-2px);border-color:rgba(232,178,95,.5);background:rgba(232,178,95,.06)}
+.channel .ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:rgba(232,178,95,.12);color:var(--amber)}
+.channel .ic.wa{background:#25d366;color:#fff}
+.channel .ic svg{width:22px;height:22px}
+.channel b{display:block;font-weight:600;font-size:15px}
+.channel small{color:var(--muted);font-size:13px}
+.channel .arr{margin-left:auto;color:var(--muted);transition:transform .3s var(--ease), color .3s}
+.channel:hover .arr{transform:translateX(4px);color:var(--amber)}
+.hours{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px}
+.hours div{display:flex;justify-content:space-between;color:var(--muted)}
+.hours div span:last-child{color:var(--text)}
+.hours h3{font:600 12px/1 var(--body);letter-spacing:.26em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+
+footer{border-top:1px solid var(--line);padding:32px 0 110px;color:var(--muted);font-size:13px;background:#0d0b0a}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer .mark{font-size:16px}
+
+/* floating contact, siempre a la mano */
+.fab{position:fixed;right:max(16px, env(safe-area-inset-right));bottom:max(16px, env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 14px;border-radius:999px;background:#25d366;color:#fff;font:600 15px var(--body);text-decoration:none;box-shadow:0 12px 34px -8px rgba(37,211,102,.55);transition:transform .25s var(--ease), box-shadow .3s}
+.fab:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(37,211,102,.7)}
+.fab:active{transform:scale(.97)}
+.fab svg{width:24px;height:24px}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:980px){
+  .nav ul{display:none}
+  .rail{display:none}
+  .chapters{--R:var(--L)}
+  .sec-head{grid-template-columns:1fr;gap:16px}
+  .sec-head p{justify-self:start}
+  .grid3{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .nav .btn{min-height:42px;padding:0 16px;font-size:14px}
+  .cue{display:none}
+  .chapters{--L:20px;--T:96px;--B:92px}
+  .chapter,.pos-br,.pos-tr,.pos-mr,.pos-bc,.pos-tc{left:20px;right:20px;width:auto;--bx:0%}
+  .pos-ml,.pos-mr{top:auto;bottom:var(--B);--by:0%}
+  .pos-br,.pos-tr,.pos-mr{text-align:left}
+  .pos-br .eyebrow,.pos-tr .eyebrow,.pos-mr .eyebrow{flex-direction:row}
+  .chapter.pos-br p,.chapter.pos-tr p,.chapter.pos-mr p{margin-left:0}
+  .pos-br .facts,.pos-tr .facts,.pos-mr .facts,.pos-br .hero-actions,.pos-tr .hero-actions,.pos-mr .hero-actions{justify-content:flex-start}
+  .chapter::before{inset:-20% -10%}
+  .hero-actions .btn{flex:1 1 100%}
+  form{grid-template-columns:1fr}
+  .fab span{display:none}
+  .fab{padding:0;width:56px;justify-content:center}
+  .form-foot .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contacto">Saltar al contacto</a>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top" aria-label="KAIRO, inicio"><i></i>KAIRO</a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a href="#recorrido">Recorrido</a></li>
+      <li><a href="#membresias">Membresías</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+  <a class="btn" href="#contacto">Día gratis</a>
+</header>
+
+<main id="top">
+  <!-- ===== RECORRIDO: la fachada y, conforme haces scroll, el interior ===== -->
+  <section class="journey" id="recorrido" aria-label="Recorrido por el club">
+    <div class="stage" id="stage">
+      <div class="layer" data-k="0"><img src="img/fachada.webp"   alt="Fachada nocturna de KAIRO en Polanco, concreto oscuro y ventanales con luz ámbar" fetchpriority="high"></div>
+      <div class="layer" data-k="1"><img src="img/entrada.webp"   alt="Entrada principal de KAIRO con puertas de vidrio abiertas hacia el lobby iluminado"></div>
+      <div class="layer" data-k="2"><img src="img/recepcion.webp" alt="Recepción de doble altura con mostrador de mármol negro y escalera escultórica"></div>
+      <div class="layer" data-k="3"><img src="img/pesas.webp"     alt="Zona de pesas libres: un atleta hace peso muerto y una atleta press con mancuernas"></div>
+      <div class="layer" data-k="4"><img src="img/cardio.webp"    alt="Zona de cardio frente a un ventanal con la ciudad de noche, una atleta corre en caminadora"></div>
+      <div class="layer" data-k="5"><img src="img/box.webp"       alt="Estudio de box con ring iluminado y un atleta golpeando un costal"></div>
+      <div class="layer" data-k="6"><img src="img/spa.webp"       alt="Zona de recuperación con alberca de inmersión, piedra volcánica y sauna de madera"></div>
+      <div class="layer" data-k="7"><img src="img/rooftop.webp"   alt="Rooftop de noche con fogatero, lounge y dos atletas estirando frente al skyline"></div>
+
+      <div class="flash" id="flash"></div>
+      <div class="sweep" id="sweep"></div>
+
+      <div class="chapters">
+        <div class="chapter hero-chapter pos-bl" data-c="0">
+          <div class="eyebrow">Polanco · CDMX · Abierto hoy hasta las 23:00</div>
+          <h1 class="hero-word" aria-label="KAIRO"><span style="--i:0">K</span><span style="--i:1">A</span><span style="--i:2">I</span><span style="--i:3">R</span><span style="--i:4">O</span></h1>
+          <p class="hero-title">No vienes a hacer ejercicio. <b>Vienes a convertirte en otra persona.</b></p>
+          <div class="hero-actions">
+            <a class="btn" href="#contacto">Quiero mi día gratis</a>
+            <a class="btn ghost" href="#membresias">Ver membresías</a>
+          </div>
+        </div>
+
+        <div class="chapter pos-bc" data-c="1">
+          <div class="eyebrow">01 · La puerta</div>
+          <h2>Lo de afuera <em>se queda afuera.</em></h2>
+          <p>El tráfico, la junta, el día pesado: todo termina en esta puerta. Adentro hay luz, música y gente que vino a lo mismo que tú. A ser mejor que ayer.</p>
+        </div>
+
+        <div class="chapter pos-mr" data-c="2">
+          <div class="eyebrow">02 · Bienvenida</div>
+          <h2>Aquí saben <em>tu nombre.</em></h2>
+          <p>Tu cara es tu llave. Tu toalla y tu locker ya te están esperando, y en recepción ya saben qué te toca hoy. Tú solo llega.</p>
+          <div class="facts"><span><b>0</b> filas</span><span>Locker <b>listo</b></span><span>Valet <b>incluido</b></span></div>
+        </div>
+
+        <div class="chapter pos-tl" data-c="3">
+          <div class="eyebrow">03 · Fuerza</div>
+          <h2>El hierro <em>no miente.</em></h2>
+          <p>Doce racks, plataformas olímpicas y mancuernas hasta 60&nbsp;kg, bajo una luz que te hace ver como te vas a ver en seis meses. Coaches en piso para que cada repetición cuente.</p>
+          <div class="facts"><span><b>12</b> racks</span><span><b>8</b> plataformas</span><span>Mancuernas a <b>60 kg</b></span></div>
+        </div>
+
+        <div class="chapter pos-tr" data-c="4">
+          <div class="eyebrow">04 · Cardio</div>
+          <h2>Corre sobre <em>la ciudad.</em></h2>
+          <p>Cuarenta equipos frente a un ventanal de piso a techo. Abajo, Reforma encendida. Arriba, tú, rompiendo tu propio récord.</p>
+          <div class="facts"><span><b>40</b> equipos</span><span>Vista <b>panorámica</b></span></div>
+        </div>
+
+        <div class="chapter pos-br" data-c="5">
+          <div class="eyebrow">05 · Combate</div>
+          <h2>Un&nbsp;ring. Un&nbsp;foco. <em>Tú.</em></h2>
+          <p>Catorce costales, un ring reglamentario y clases de box y HIIT cada hora. Llegas cargando el día y te vas ligero.</p>
+          <div class="facts"><span><b>14</b> costales</span><span>Clases <b>cada hora</b></span><span>Grupos de <b>12</b></span></div>
+        </div>
+
+        <div class="chapter pos-tc" data-c="6">
+          <div class="eyebrow">06 · Recuperación</div>
+          <h2>Aquí el cuerpo <em>se recarga.</em></h2>
+          <p>Agua a 10&nbsp;°C, sauna a 85&nbsp;°C, vapor y compresión. Lo que haces aquí es la razón por la que mañana entrenas más fuerte.</p>
+          <div class="facts"><span>Alberca a <b>10 °C</b></span><span>Sauna a <b>85 °C</b></span></div>
+        </div>
+
+        <div class="chapter pos-mr" data-c="7">
+          <div class="eyebrow">07 · Rooftop</div>
+          <h2>La ciudad, <em>a tus pies.</em></h2>
+          <p>Yoga al amanecer, estiramientos al atardecer y una fogata para cerrar el día con tu gente. Esto es KAIRO. ¿Entras?</p>
+          <div class="hero-actions" style="margin-top:24px"><a class="btn" href="#contacto">Sí, quiero ser miembro</a></div>
+        </div>
+      </div>
+
+      <div class="cue" aria-hidden="true">Desliza para entrar</div>
+      <ol class="rail" id="rail" aria-label="Espacios del club"></ol>
+      <div class="progress" id="progress"></div>
+    </div>
+  </section>
+
+  <!-- ===== MEMBRESÍAS ===== -->
+  <section class="block plans" id="membresias">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Membresías</div>
+          <h2>Elige cómo <em>vas a entrar.</em></h2>
+        </div>
+        <p>Tu primer día va por nuestra cuenta. Sin inscripción y sin letras chiquitas. Si no te enamoras del club, no pasa nada.</p>
+      </div>
+      <div class="grid3">
+        <article class="plan">
+          <h3>ESSENTIAL</h3>
+          <p class="for">Tú, el hierro y tu playlist</p>
+          <p class="price">$2,900 <small>MXN / mes</small></p>
+          <ul>
+            <li>Acceso a pesas, cardio y funcional</li>
+            <li>Lockers y toallas</li>
+            <li>Evaluación física al ingresar</li>
+            <li>Horario completo, 7 días</li>
+          </ul>
+          <a class="btn ghost" href="#contacto" data-plan="Essential">Quiero Essential</a>
+        </article>
+        <article class="plan featured">
+          <span class="tag">La más elegida</span>
+          <h3>SIGNATURE</h3>
+          <p class="for">Todo KAIRO, sin límites</p>
+          <p class="price">$4,900 <small>MXN / mes</small></p>
+          <ul>
+            <li>Todo lo de Essential</li>
+            <li>Clases ilimitadas de box, HIIT y movilidad</li>
+            <li>Spa de recuperación y rooftop</li>
+            <li>Valet parking incluido</li>
+          </ul>
+          <a class="btn" href="#contacto" data-plan="Signature">Quiero Signature</a>
+        </article>
+        <article class="plan">
+          <h3>BLACK</h3>
+          <p class="for">Un coach que no te deja rendirte</p>
+          <p class="price">$8,500 <small>MXN / mes</small></p>
+          <ul>
+            <li>Todo lo de Signature</li>
+            <li>8 sesiones al mes con coach personal</li>
+            <li>Plan de nutrición y composición corporal</li>
+            <li>Invitado gratis cada mes</li>
+          </ul>
+          <a class="btn ghost" href="#contacto" data-plan="Black">Quiero Black</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section class="block contact" id="contacto">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Contacto</div>
+          <h2>Tu primer día <em>va por nosotros.</em></h2>
+        </div>
+        <p>Déjanos tus datos y en menos de 15 minutos te escribimos por WhatsApp para darte tu pase: recorrido, entrenamiento con coach y spa incluidos.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card">
+          <form id="form" novalidate>
+            <div class="field">
+              <label for="f-name">Nombre</label>
+              <input id="f-name" name="nombre" autocomplete="name" required placeholder="Tu nombre">
+              <span class="err" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="f-phone">Celular</label>
+              <input id="f-phone" name="celular" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10 dígitos">
+              <span class="err" aria-live="polite"></span>
+            </div>
+            <div class="field full">
+              <label for="f-mail">Correo (opcional)</label>
+              <input id="f-mail" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com">
+              <span class="err" aria-live="polite"></span>
+            </div>
+            <fieldset class="field full" style="border:0;padding:0;margin:0">
+              <legend style="font-size:13px;font-weight:500;letter-spacing:.04em;color:#d8ccbd;margin-bottom:8px">Me interesa</legend>
+              <div class="chips" id="plan-chips">
+                <label><input type="radio" name="plan" value="Día gratis" checked><span>Mi día gratis</span></label>
+                <label><input type="radio" name="plan" value="Essential"><span>Essential</span></label>
+                <label><input type="radio" name="plan" value="Signature"><span>Signature</span></label>
+                <label><input type="radio" name="plan" value="Black"><span>Black</span></label>
+                <label><input type="radio" name="plan" value="Corporativo"><span>Plan corporativo</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="f-day">Día preferido</label>
+              <input id="f-day" name="dia" type="date">
+            </div>
+            <div class="field">
+              <label for="f-time">Horario</label>
+              <select id="f-time" name="horario">
+                <option>Mañana (6:00–12:00)</option>
+                <option>Tarde (12:00–18:00)</option>
+                <option>Noche (18:00–22:00)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="f-msg">Mensaje (opcional)</label>
+              <textarea id="f-msg" name="mensaje" placeholder="¿Qué quieres lograr? Bajar de peso, ganar fuerza, volver a entrenar…"></textarea>
+            </div>
+            <div class="form-foot">
+              <small>Al enviar se abre WhatsApp con tu solicitud lista; solo das clic en enviar.</small>
+              <button class="btn" type="submit">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+                Reservar mi día gratis
+              </button>
+            </div>
+            <div class="ok" id="ok" role="status"></div>
+          </form>
+        </div>
+
+        <aside class="card" aria-label="Canales directos">
+          <div class="channels">
+            <a class="channel" id="ch-wa" href="#" target="_blank" rel="noopener">
+              <span class="ic wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span>
+              <span><b>WhatsApp</b><small>Respuesta en menos de 15 min</small></span>
+              <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="channel" id="ch-tel" href="#">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+              <span><b>Llamar al club</b><small id="tel-label">Recepción</small></span>
+              <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="channel" id="ch-mail" href="#">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+              <span><b>Correo</b><small id="mail-label">Membresías y corporativos</small></span>
+              <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="channel" href="https://www.google.com/maps/search/?api=1&query=Av.+Presidente+Masaryk,+Polanco,+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+              <span><b>Cómo llegar</b><small>Av. Presidente Masaryk, Polanco</small></span>
+              <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div class="hours">
+            <h3>Horario</h3>
+            <div><span>Lunes a viernes</span><span>5:00 – 23:00</span></div>
+            <div><span>Sábado y domingo</span><span>7:00 – 20:00</span></div>
+            <div><span>Valet parking</span><span>Incluido</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="KAIRO, volver arriba"><i></i>KAIRO</a>
+    <span>© 2026 KAIRO Athletic Club · Polanco, CDMX · Imágenes generadas con Google Gemini</span>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+  <span>Escríbenos</span>
+</a>
+
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script>
+/* ======================================================
+   DATOS DE CONTACTO — reemplaza con los reales del club
+   ====================================================== */
+const CONFIG = {
+  whatsapp: "525500000000",          // 52 + lada + número, sin espacios
+  telefono: "+525500000000",
+  correo:   "hola@kairo.example"
+};
+
+/* ---------- Contacto: enlaces ---------- */
+const waBase = `https://wa.me/${CONFIG.whatsapp}`;
+const waHello = waBase + "?text=" + encodeURIComponent("Hola KAIRO, quiero conocer el club.");
+document.getElementById("fab").href = waHello;
+document.getElementById("ch-wa").href = waHello;
+document.getElementById("ch-tel").href = "tel:" + CONFIG.telefono;
+document.getElementById("ch-mail").href = "mailto:" + CONFIG.correo + "?subject=" + encodeURIComponent("Información de membresías KAIRO");
+
+/* botones de membresía preseleccionan el plan */
+document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => {
+  const r = document.querySelector(`#plan-chips input[value="${b.dataset.plan}"]`);
+  if (r) r.checked = true;
+}));
+
+/* ---------- Formulario: valida y arma el WhatsApp ---------- */
+const form = document.getElementById("form");
+const day = document.getElementById("f-day");
+day.min = new Date().toISOString().slice(0,10);
+function setErr(input, msg){
+  const f = input.closest(".field"); const e = f.querySelector(".err");
+  if (msg){ f.setAttribute("data-bad",""); e.textContent = msg; input.setAttribute("aria-invalid","true"); }
+  else { f.removeAttribute("data-bad"); e.textContent = ""; input.removeAttribute("aria-invalid"); }
+  return !msg;
+}
+form.addEventListener("submit", ev => {
+  ev.preventDefault();
+  const d = new FormData(form);
+  const name = form.nombre, phone = form.celular, mail = form.correo;
+  const okName  = setErr(name,  name.value.trim().length < 2 ? "Escribe tu nombre." : "");
+  const digits  = phone.value.replace(/\D/g,"");
+  const okPhone = setErr(phone, digits.length < 10 ? "Necesitamos un celular de 10 dígitos." : "");
+  const okMail  = setErr(mail,  mail.value && !/^\S+@\S+\.\S+$/.test(mail.value) ? "Revisa el formato del correo." : "");
+  if (!(okName && okPhone && okMail)) { form.querySelector("[aria-invalid]")?.focus(); return; }
+
+  const lines = [
+    "Hola KAIRO, quiero reservar mi día gratis.",
+    `• Nombre: ${d.get("nombre").trim()}`,
+    `• Celular: ${d.get("celular").trim()}`,
+    d.get("correo") ? `• Correo: ${d.get("correo").trim()}` : null,
+    `• Interés: ${d.get("plan")}`,
+    d.get("dia") ? `• Día: ${d.get("dia")}` : null,
+    `• Horario: ${d.get("horario")}`,
+    d.get("mensaje") ? `• Mensaje: ${d.get("mensaje").trim()}` : null
+  ].filter(Boolean).join("\n");
+  window.open(waBase + "?text=" + encodeURIComponent(lines), "_blank", "noopener");
+  const ok = document.getElementById("ok");
+  ok.textContent = `¡Eso, ${d.get("nombre").trim().split(" ")[0]}! Abrimos WhatsApp con tu solicitud: envíala y te mandamos tu pase.`;
+  ok.classList.add("show");
+});
+
+/* ======================================================
+   RECORRIDO: transiciones de escena controladas por scroll
+   ====================================================== */
+const SCENES = [
+  { name:"Fachada",     fx:"50%", fy:"74%" },   // zoom hacia la puerta
+  { name:"Entrada",     fx:"50%", fy:"60%" },   // cruzar las puertas
+  { name:"Recepción",   fx:"72%", fy:"48%" },   // subir por la escalera
+  { name:"Pesas",       fx:"52%", fy:"42%" },
+  { name:"Cardio",      fx:"78%", fy:"40%" },   // hacia el ventanal
+  { name:"Box",         fx:"62%", fy:"52%" },
+  { name:"Spa",         fx:"82%", fy:"46%" },   // hacia el sauna
+  { name:"Rooftop",     fx:"50%", fy:"50%" }
+];
+const N = SCENES.length;
+const journey = document.getElementById("recorrido");
+journey.style.setProperty("--n", N);
+const layers   = [...document.querySelectorAll(".layer")];
+const chapters = [...document.querySelectorAll(".chapter")];
+const flash = document.getElementById("flash");
+const sweep = document.getElementById("sweep");
+const bar   = document.getElementById("progress");
+const cue   = document.querySelector(".cue");
+const nav   = document.getElementById("nav");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+layers.forEach((l,k) => l.style.transformOrigin = `${SCENES[k].fx} ${SCENES[k].fy}`);
+
+/* rail */
+const rail = document.getElementById("rail");
+SCENES.forEach((s,k) => {
+  const li = document.createElement("li");
+  li.innerHTML = `<button type="button" aria-label="Ir a ${s.name}"><span>${s.name}</span><i></i></button>`;
+  li.firstChild.addEventListener("click", () => goTo(k));
+  rail.appendChild(li);
+});
+const railBtns = [...rail.querySelectorAll("button")];
+
+const HOLD = 0.42;                    // parte de cada tramo en que la escena se queda quieta
+const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+const smooth = (a,b,x) => { const t = clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); };
+const easeIO = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+
+function scrollFor(k){
+  const span = journey.offsetHeight - innerHeight;
+  const target = k === 0 ? 0 : k === N - 1 ? N - 1 : k + 0.15;
+  return journey.offsetTop + span * target / (N - 1);
+}
+function goTo(k){
+  const y = scrollFor(k);
+  if (window.lenis) window.lenis.scrollTo(y, { duration: 1.8 });
+  else scrollTo({ top:y, behavior: reduce ? "auto" : "smooth" });
+}
+
+let lastP = -1;
+function render(){
+  const span = journey.offsetHeight - innerHeight;
+  const raw  = clamp((scrollY - journey.offsetTop) / span, 0, 1);
+  const p    = raw * (N - 1);
+  nav.classList.toggle("solid", scrollY > journey.offsetTop + span - 10);
+  if (Math.abs(p - lastP) < 0.0004) return;
+  lastP = p;
+
+  const i = Math.min(Math.floor(p), N - 2);
+  const f = p - i;
+  const t = f < HOLD ? 0 : (f - HOLD) / (1 - HOLD);
+  const e = easeIO(clamp(t,0,1));
+
+  layers.forEach((l,k) => {
+    let o = 0, s = 1, b = 0, br = 1, z = 0;
+    if (k === i) {
+      // dolly: la cámara avanza hacia el punto de fuga de la escena
+      s  = 1 + 0.04 * Math.min(f / HOLD, 1) + (reduce ? 0 : e * 0.9);
+      o  = 1;
+      b  = reduce ? 0 : e * 7;
+      br = 1 + e * 0.35;
+      z  = 1;
+    } else if (k === i + 1) {
+      // la siguiente escena llega desde lejos y se asienta
+      o  = smooth(0.32, 0.88, e);
+      s  = reduce ? 1 : 1.22 - 0.22 * e;
+      b  = reduce ? 0 : (1 - smooth(0.3, 1, e)) * 8;
+      br = 1.3 - 0.3 * e;
+      z  = 2;
+    }
+    l.style.opacity = o;
+    l.style.zIndex = z;
+    l.style.transform = `scale(${s.toFixed(4)})`;
+    l.style.filter = (b > 0.05 || br !== 1) ? `blur(${b.toFixed(2)}px) brightness(${br.toFixed(3)})` : "none";
+  });
+
+  // destello ámbar y barrido de luz entre espacios
+  const peak = Math.sin(e * Math.PI);
+  flash.style.opacity = reduce ? 0 : (peak * 0.55).toFixed(3);
+  flash.style.setProperty("--fx", SCENES[i].fx);
+  flash.style.setProperty("--fy", SCENES[i].fy);
+  sweep.style.opacity = reduce ? 0 : (peak * 0.9).toFixed(3);
+  sweep.style.transform = `translateX(${(-35 + e * 70).toFixed(2)}%)`;
+
+  // capítulos de la historia
+  chapters.forEach((c,k) => {
+    const v = k === 0 ? clamp((0.62 - p) / 0.2, 0, 1)
+            : k === N - 1 ? smooth(N - 1.3, N - 1.05, p)
+            : clamp((0.5 - Math.abs(p - (k + 0.2))) / 0.15, 0, 1);
+    c.style.opacity = v.toFixed(3);
+    if (k === 0) cue.style.opacity = v.toFixed(3);
+    c.style.setProperty("--off", (1 - easeIO(v)).toFixed(3));
+    c.classList.toggle("on", v > 0.6);
+    c.setAttribute("aria-hidden", v < 0.5 ? "true" : "false");
+  });
+
+  const active = f < 0.72 ? i : i + 1;
+  railBtns.forEach((b,k) => b.classList.toggle("on", k === active));
+  bar.style.transform = `scaleX(${raw.toFixed(4)})`;
+}
+
+/* arranque */
+document.documentElement.classList.add("boot");
+// precarga de todas las escenas para que no haya parpadeos
+layers.forEach(l => { const im = new Image(); im.src = l.querySelector("img").src; });
+
+function loop(){ render(); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+addEventListener("resize", () => { lastP = -1; });
+
+/* scroll suave (Lenis) para que el recorrido se sienta como un travelling */
+addEventListener("DOMContentLoaded", () => {
+  if (reduce || !window.Lenis) return;
+  const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, smoothWheel: true });
+  window.lenis = lenis;
+  (function raf(time){ lenis.raf(time); requestAnimationFrame(raf); })(performance.now());
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", ev => {
+    const id = a.getAttribute("href");
+    if (id.length < 2) return;
+    const el = document.querySelector(id);
+    if (!el) return;
+    ev.preventDefault();
+    lenis.scrollTo(el, { duration: 1.6 });
+  }));
+});
+</script>
+</body>
+</html>

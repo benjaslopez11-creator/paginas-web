@@ -1,26 +1,246 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-type="service">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Páginas web</title>
-<meta name="robots" content="noindex">
+<title>Bensa Studio · Páginas web a la medida para negocios</title>
+<meta name="description" content="Bensa Studio diseña y publica páginas web a la medida para despachos, clubes, agencias de viajes y gimnasios. Mira los sitios en línea.">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:title" content="Bensa Studio · Páginas web a la medida">
+<meta property="og:description" content="Sitios hechos para un despacho corporativo, un club de pádel, una agencia de viajes y un gimnasio. Todos en línea.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://benjaslopez11-creator.github.io/paginas-web/bensa/img/valdes-aldana.jpg">
+<link rel="icon" href="bensa/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#0a1224;color:#f3ede2;min-height:100vh;display:grid;place-items:center}
-main{width:min(720px,90vw)}h1{font-weight:500;font-size:2rem;margin:0 0 24px}
-ul{list-style:none;padding:0;margin:0;border-top:1px solid #f3ede22e}
-a{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid #f3ede22e;color:inherit;text-decoration:none}
-a:hover{color:#dcc08a}span{color:#a9a698}
+:root{
+  --navy:#0B1220; --blue:#2563EB; --blue-d:#1D4ED8; --sky:#93C5FD;
+  --grey:#94A3B8; --ink:#0B1220; --muted:#475569; --line:#E2E8F0; --paper:#F4F5F7; --white:#FFFFFF;
+  --wrap:min(1200px, calc(100vw - 2*clamp(20px,5vw,64px)));
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'Sora',sans-serif;margin:0;letter-spacing:-.02em;line-height:1.1}
+.wrap{width:var(--wrap);margin-inline:auto}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--white);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:600}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+section[id]{scroll-margin-top:0}
+
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:'Sora',sans-serif;font-weight:600;font-size:21px;letter-spacing:-.5px;color:var(--white);min-height:44px}
+.logo .b{width:36px;height:36px;border-radius:9px;background:var(--blue);display:grid;place-items:center;font-weight:700;font-size:21px;color:#fff;letter-spacing:0}
+.logo .s{font-weight:300;color:var(--sky)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;transition:transform .2s var(--ease),background .2s,border-color .2s,color .2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-p{background:var(--blue);color:#fff}
+.btn-p:hover{background:var(--blue-d)}
+.btn-g{border-color:rgba(255,255,255,.28);color:#fff}
+.btn-g:hover{border-color:var(--sky);color:var(--sky)}
+.btn .ar{transition:transform .2s var(--ease)}
+.btn:hover .ar{transform:translateX(3px)}
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(11,18,32,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+.nav ul a{color:#CBD5E1;text-decoration:none;font-weight:500;font-size:15px;background:linear-gradient(var(--sky),var(--sky)) 0 100%/0 1px no-repeat;transition:background-size .25s var(--ease),color .2s;padding:12px 0}
+.nav ul a:hover{color:#fff;background-size:100% 1px}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+.hero{min-height:100svh;background:var(--navy);color:#fff;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 0 64px}
+.hero::before{content:"";position:absolute;right:-15%;bottom:-45%;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(closest-side,rgba(37,99,235,.28),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;position:relative}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin:0 0 20px}
+.hero h1{font-size:clamp(40px,5vw,66px);font-weight:600}
+.hero h1 em{font-style:normal;font-weight:300;color:var(--sky)}
+.lead{font-size:19px;color:#CBD5E1;margin:24px 0 36px;max-width:30em}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.stack{position:relative;aspect-ratio:16/11}
+.stack .browser{position:absolute;width:84%}
+.stack .browser:nth-child(1){left:0;top:0;opacity:.75}
+.stack .browser:nth-child(2){right:0;bottom:0;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+
+.browser{border-radius:12px;overflow:hidden;background:#1E293B;box-shadow:0 20px 60px rgba(2,6,23,.35);border:1px solid rgba(255,255,255,.08)}
+.browser .bar{height:28px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#1E293B}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#475569}
+.browser .shot{overflow:hidden;aspect-ratio:16/10}
+.browser .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s var(--ease)}
+
+[data-enter]>*{animation:rise .9s var(--ease) both}
+[data-enter]>*:nth-child(2){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+main>section:not(.hero){padding:clamp(80px,11vh,120px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(32px,3.6vw,48px);font-weight:600;max-width:16em}
+.sec-head p{color:var(--muted);max-width:28em;margin:0}
+
+#trabajos{background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+.work{display:flex;flex-direction:column;gap:20px;text-decoration:none;color:inherit;transition:transform .25s var(--ease)}
+.work .browser{background:var(--white);border-color:var(--line);box-shadow:0 10px 30px rgba(15,23,42,.08);transition:box-shadow .25s}
+.work .browser .bar{background:#EEF1F5}
+.work .browser .bar i{background:#CBD5E1}
+.work:hover{transform:translateY(-2px)}
+.work:hover .browser{box-shadow:0 20px 44px rgba(15,23,42,.14)}
+.work:hover .shot img{transform:scale(1.025)}
+.work .meta{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.work h3{font-size:22px;font-weight:600}
+.work .kind{color:var(--muted);font-size:15px;margin-top:4px}
+.work .go{font-weight:600;color:var(--blue);white-space:nowrap;background:linear-gradient(var(--blue),var(--blue)) 0 100%/0 2px no-repeat;transition:background-size .25s var(--ease);padding:4px 0}
+.work:hover .go{background-size:100% 2px}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{border-top:2px solid var(--line);padding-top:28px;counter-increment:s;transition:border-color .25s}
+.steps li:hover{border-color:var(--blue)}
+.steps li::before{content:"0" counter(s);display:block;font-family:'Sora',sans-serif;font-weight:300;font-size:44px;color:var(--blue);line-height:1;margin-bottom:20px}
+.steps h3{font-size:20px;font-weight:600;margin-bottom:10px}
+.steps p{margin:0;color:var(--muted);font-size:16px}
+.big{font-family:'Sora',sans-serif;font-weight:300;font-size:clamp(28px,3.2vw,44px);line-height:1.25;letter-spacing:-.02em;margin:80px 0 0;max-width:22em}
+.big strong{font-weight:600;color:var(--blue)}
+
+#contacto{background:var(--navy);color:#fff;text-align:center;min-height:80svh;display:flex;align-items:center}
+#contacto h2{font-size:clamp(36px,5vw,64px);font-weight:600;max-width:14em;margin:0 auto}
+#contacto h2 em{font-style:normal;font-weight:300;color:var(--sky)}
+#contacto p{color:#CBD5E1;font-size:19px;margin:24px auto 40px;max-width:32em}
+#contacto .actions{justify-content:center}
+
+footer{background:var(--navy);color:var(--grey);border-top:1px solid rgba(255,255,255,.08);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px 0;flex-wrap:wrap}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:48px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .nav ul{display:none}
+  .nav .btn{padding:0 14px;font-size:14px}
+  .grid{grid-template-columns:1fr}
+  .sec-head{flex-direction:column;align-items:start}
+  .steps{grid-template-columns:1fr}
+  .actions .btn{width:100%}
+  .lead{font-size:17px}
+}
+@media (max-width:380px){ .logo{font-size:18px} .logo .b{width:32px;height:32px;font-size:18px} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
-<main>
-<h1>Páginas web</h1>
-<ul>
-<li><a href="torvela-padel/">Torvela Pádel Club <span>Club de pádel →</span></a></li>
-<li><a href="valdes-aldana/">Valdés &amp; Aldana <span>Despacho jurídico →</span></a></li>
-<li><a href="siete-umbrales/">Siete Umbrales Viajes <span>Agencia de viajes →</span></a></li>
-</ul>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Bensa Studio, inicio"><span class="b" aria-hidden="true">B</span><span>Bensa <span class="s">Studio</span></span></a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#trabajos">Trabajos</a></li>
+        <li><a href="#proceso">Cómo trabajo</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-p" href="#contacto">Cotizar mi página</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap" data-enter>
+      <div>
+        <p class="eyebrow">Diseño y desarrollo web</p>
+        <h1>Páginas web a la medida <em>para negocios que se toman en serio.</em></h1>
+        <p class="lead">Despachos, clubes, agencias y gimnasios: diseño tu página desde cero, con tus fotos y tus palabras, y la dejo publicada y lista para compartir con tus clientes.</p>
+        <div class="actions">
+          <a class="btn btn-p" href="#trabajos">Ver los trabajos <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn-g" href="#contacto">Cotizar mi página</a>
+        </div>
+      </div>
+      <div class="stack" aria-hidden="true">
+        <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="shot"><img src="bensa/img/siete-umbrales.jpg" alt="" width="1440" height="900"></div></div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="shot"><img src="bensa/img/valdes-aldana.jpg" alt="" width="1440" height="900"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trabajos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Cuatro sitios, cuatro giros distintos</h2>
+        <p>Cada uno está en línea. Ábrelo y recórrelo como lo haría un cliente, en la computadora o en el celular.</p>
+      </div>
+      <div class="grid">
+        <a class="work" href="valdes-aldana/" target="_blank" rel="noopener">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="shot"><img src="bensa/img/valdes-aldana.jpg" alt="Inicio de Valdés &amp; Aldana: sala de juntas con vista nocturna a la ciudad" width="1440" height="900" loading="lazy"></div></div>
+          <div class="meta"><div><h3>Valdés &amp; Aldana</h3><div class="kind">Despacho de derecho corporativo</div></div><span class="go">Ver sitio →</span></div>
+        </a>
+        <a class="work" href="torvela-padel/" target="_blank" rel="noopener">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="shot"><img src="bensa/img/torvela-padel.jpg" alt="Inicio de Torvela Pádel Club: jugadora devolviendo la pelota en una pista de cristal" width="1440" height="900" loading="lazy"></div></div>
+          <div class="meta"><div><h3>Torvela Pádel Club</h3><div class="kind">Club de pádel con escuela y liga</div></div><span class="go">Ver sitio →</span></div>
+        </a>
+        <a class="work" href="siete-umbrales/" target="_blank" rel="noopener">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="shot"><img src="bensa/img/siete-umbrales.jpg" alt="Inicio de Siete Umbrales Viajes: portal de piedra iluminado al atardecer" width="1440" height="900" loading="lazy"></div></div>
+          <div class="meta"><div><h3>Siete Umbrales Viajes</h3><div class="kind">Agencia de viajes a las siete maravillas</div></div><span class="go">Ver sitio →</span></div>
+        </a>
+        <a class="work" href="kairo-gym/" target="_blank" rel="noopener">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="shot"><img src="bensa/img/kairo-gym.jpg" alt="Inicio de KAIRO: fachada del gimnasio iluminada de noche" width="1440" height="900" loading="lazy"></div></div>
+          <div class="meta"><div><h3>KAIRO</h3><div class="kind">Gimnasio en Polanco, CDMX</div></div><span class="go">Ver sitio →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Cómo trabajo tu página</h2>
+        <p>Cuatro pasos, de la primera plática a la página publicada.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Brief</h3><p>Platicamos de tu negocio, tus clientes y lo que quieres que hagan al entrar: llamarte, reservar o pedir una cita.</p></li>
+        <li><h3>Diseño</h3><p>Te presento la página completa con tus textos, tus colores y fotografías que se ven como tu negocio.</p></li>
+        <li><h3>Ajustes</h3><p>Revisas cada sección en tu computadora y en tu celular, y cambio lo que haga falta.</p></li>
+        <li><h3>Publicación</h3><p>La subo a internet con su propia dirección, lista para mandarla por WhatsApp o ponerla en tus redes.</p></li>
+      </ol>
+      <p class="big">Tu cliente decide en segundos si te escribe. <strong>Tu página tiene que convencerlo antes.</strong></p>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap">
+      <h2>¿Hacemos la página <em>de tu negocio?</em></h2>
+      <p>Cuéntame a qué te dedicas y qué necesitas. Te respondo con una propuesta y un precio.</p>
+      <div class="actions">
+        <a class="btn btn-p" id="wa" href="https://wa.me/529511871248?text=Hola%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener">Escribirme por WhatsApp <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn btn-g" href="#trabajos">Ver los trabajos otra vez</a>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Bensa Studio, volver arriba"><span class="b" aria-hidden="true">B</span><span>Bensa <span class="s">Studio</span></span></a>
+    <span>© 2026 Bensa Studio · Diseño y desarrollo web</span>
+  </div>
+</footer>
+
+<script>
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('load',onScroll);onScroll();
+</script>
 </body>
 </html>
