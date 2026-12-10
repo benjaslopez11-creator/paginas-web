@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/ai/consultorio-1400.webp" imagesrcset="assets/ai/consultorio-500.webp 500w, assets/ai/consultorio-960.webp 960w, assets/ai/consultorio-1400.webp 1086w" imagesizes="(max-width: 1023px) 100vw, 50vw" fetchpriority="high">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -78,7 +79,7 @@
 
   /* the ECG: the strip fills the letters, and the drawing names each wave */
   .ecg-word { margin: 0; font: 600 clamp(96px, 13vw, 196px)/1 var(--font-display); padding: 0 0 0.06em; letter-spacing: -0.07em;
-    background-image: url("assets/img/photo-f196649.jpg"), linear-gradient(var(--p-accent), var(--p-accent)); background-size: auto 140%, cover; background-position: 30% 50%, 0 0; background-blend-mode: multiply; -webkit-background-clip: text; background-clip: text; color: transparent; }
+    background-image: url("assets/img/photo-f196649.webp"), linear-gradient(var(--p-accent), var(--p-accent)); background-size: auto 140%, cover; background-position: 30% 50%, 0 0; background-blend-mode: multiply; -webkit-background-clip: text; background-clip: text; color: transparent; }
   .trace { position: relative; margin: var(--s-5) 0 0; padding: var(--s-4) var(--s-5); border-radius: var(--r-lg); background: var(--p-surface); }
   .trace svg { display: block; width: 100%; height: auto; overflow: visible; }
   .trace .grid-ln { stroke: color-mix(in srgb, var(--p-accent) 12%, transparent); stroke-width: 1; }
@@ -163,7 +164,7 @@
         <div class="btn-row"><a class="btn btn--primary" href="#contact">Agendar consulta<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#guias">Ver las tres guías</a></div>
       </div>
       <div class="hero__media span-6 start-7">
-        <img src="assets/ai/consultorio-1400.jpg" srcset="assets/ai/consultorio-500.jpg 500w, assets/ai/consultorio-960.jpg 960w, assets/ai/consultorio-1400.jpg 1086w" sizes="(max-width: 1023px) 100vw, 50vw" width="1086" height="1448" alt="Consultorio con escritorio de madera junto a una ventana con luz natural y vista al acueducto" style="--ly-pos: 50% 45%" fetchpriority="high" decoding="async" data-source="ai" data-subject="consultorio">
+        <img src="assets/ai/consultorio-1400.webp" srcset="assets/ai/consultorio-500.webp 500w, assets/ai/consultorio-960.webp 960w, assets/ai/consultorio-1400.webp 1086w" sizes="(max-width: 1023px) 100vw, 50vw" width="1086" height="1448" alt="Consultorio con escritorio de madera junto a una ventana con luz natural y vista al acueducto" style="background:#DFEBE3 url(data:image/webp;base64,UklGRv4AAABXRUJQVlA4IPIAAACwBQCdASoYACAAPu1qrVCppaQiqAqpMB2JQBWGYjeV2PqplfQEGH/wR8HxnQIwSaQRrckJxJwA/uuVP0fUvd5VdkWvzRJspCaldm8ckTl+0SgVTm+V+nBelAUI4u6kgS5/8ftZaGg1/qGG6euVDZSWKRdrU1QTf7HrbzeIZRnibb0UD+RUq9qFOzEyYBRxIC9yil5a0uHtCrj03DYdydApOe6kQdpTZjC8uUrVJjohDEqTMD/973LJNB6mTTb+fZsmk5antlJX8HMpt/b+Dr6xY+yOihf0xFJYXPgH/Gx7XnojZwJbisZyCnW3/nmUxq9QAA==) center/cover no-repeat; --ly-pos: 50% 45%" fetchpriority="high" decoding="async" data-source="ai" data-subject="consultorio">
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Al terminar</span><span>1 hoja</span></div>
           <div class="ly-float__title">Tu resumen: lo conversado, los siguientes pasos y las dudas pendientes</div>
@@ -179,15 +180,15 @@
       </div>
       <div class="grid">
         <a class="guide span-4" href="#primera">
-          <figure class="guide__media"><img src="assets/ai/sala-1400.jpg" srcset="assets/ai/sala-500.jpg 500w, assets/ai/sala-960.jpg 960w, assets/ai/sala-1400.jpg 1122w" sizes="(max-width: 1023px) 100vw, 33vw" width="1122" height="1402" alt="Sala de exploración con camilla, muro azul petróleo y luz de ventana" loading="lazy" decoding="async" data-source="ai" data-subject="sala de consulta"><span class="guide__num" aria-hidden="true">01</span><span class="guide__word">Preparar mi primera consulta</span></figure>
+          <figure class="guide__media"><img style="background:#DFEBE3 url(data:image/webp;base64,UklGRioBAABXRUJQVlA4IB4BAABQBgCdASoYAB4APu1or1AppaSiqAqpMB2JYgC1GoBOAhE9bszxIzsWmrZ32+eDrAWsiHzHvBLgqyyZqAD+65U+FJxB0iXaHutVKddcuzEZMmhL65PaVtIAW/UJCuV+3PgyUZUHGUxuEPrY2reTID8OssLKV5GiswT4DPFbyszUps4tLTujLnGu6RX/tmCwSiNqLyPXvrw0/Jdjky/H8p/fhvarmFLUMw3J7cLW4cZFd4hmxbKwVmZ1k40QzQL+fFYg2KZVNb5HlDmW2X7JC2MiDqhEz0TxYvnMwAGc4pjdIgk4aAkPrnbxsmSvm0jq/jUqf+t+z31kgJUkNbRSEEublCA4ADqIJ3ATp83Nmc4SN1yrIKrNHNnMozzAQAAA) center/cover no-repeat" src="assets/ai/sala-1400.webp" srcset="assets/ai/sala-500.webp 500w, assets/ai/sala-960.webp 960w, assets/ai/sala-1400.webp 1122w" sizes="(max-width: 1023px) 100vw, 33vw" width="1122" height="1402" alt="Sala de exploración con camilla, muro azul petróleo y luz de ventana" loading="lazy" decoding="async" data-source="ai" data-subject="sala de consulta"><span class="guide__num" aria-hidden="true">01</span><span class="guide__word">Preparar mi primera consulta</span></figure>
           <p>Qué traer y qué preguntar.</p>
         </a>
         <a class="guide span-4" href="#estudio">
-          <figure class="guide__media"><img src="assets/ai/corazon-1400.jpg" srcset="assets/ai/corazon-500.jpg 500w, assets/ai/corazon-960.jpg 960w, assets/ai/corazon-1400.jpg 1086w" sizes="(max-width: 1023px) 100vw, 33vw" width="1086" height="1448" alt="Modelo anatómico de un corazón sobre un escritorio con luz natural" loading="lazy" decoding="async" data-source="ai" data-subject="modelo de corazón"><span class="guide__num" aria-hidden="true">02</span><span class="guide__word">Entender un estudio</span></figure>
+          <figure class="guide__media"><img style="background:#DFEBE3 url(data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAADQBQCdASoYACAAPu1mqk+ppSOiMBgIATAdiWgAuwQKJZSmkuCQJ8Zc+6iICJOyOWtlyJ2wTd9QAP7q1jp2wrtKfsLpN0R2tgVY36wUh5nUd+irQ0m6cBukBbgjxnT1vnvO0idAzForYP7114ms1Es+mqS4D3SzyWoToiIukoQuzI4/eoio3fk1iUy4RFzGQEjBXubMpGKhShlJw+1X7D30MasumksmttVSzOKU3+4JYfEc1fUATRtiz6lEDECi/6WwaOFm2PMtOlig4u8qDmSK48Bi/eSNAAA=) center/cover no-repeat" src="assets/ai/corazon-1400.webp" srcset="assets/ai/corazon-500.webp 500w, assets/ai/corazon-960.webp 960w, assets/ai/corazon-1400.webp 1086w" sizes="(max-width: 1023px) 100vw, 33vw" width="1086" height="1448" alt="Modelo anatómico de un corazón sobre un escritorio con luz natural" loading="lazy" decoding="async" data-source="ai" data-subject="modelo de corazón"><span class="guide__num" aria-hidden="true">02</span><span class="guide__word">Entender un estudio</span></figure>
           <p>El electrocardiograma, onda por onda.</p>
         </a>
         <a class="guide span-4" href="#presion">
-          <figure class="guide__media"><img src="assets/ai/casa-1400.jpg" srcset="assets/ai/casa-500.jpg 500w, assets/ai/casa-960.jpg 960w, assets/ai/casa-1400.jpg 1122w" sizes="(max-width: 1023px) 100vw, 33vw" width="1122" height="1402" alt="Adulto midiéndose la presión en casa con baumanómetro digital y hoja de registro" loading="lazy" decoding="async" data-source="ai" data-subject="presión en casa"><span class="guide__num" aria-hidden="true">03</span><span class="guide__word">Registrar mi presión</span></figure>
+          <figure class="guide__media"><img style="background:#DFEBE3 url(data:image/webp;base64,UklGRigBAABXRUJQVlA4IBwBAABwBgCdASoYAB4APu1kqE2ppaOiMAgBMB2JYgCdMzLcNQtbf7dWNmwJ1vudlslDfLq9fAq2dliNMNBaitgA9rXbK94lsFfSj6ypcHOpG5kIMamGM37x/IykAqIzYzBQY9NDLw6KCyGabnrYilCJr7oXeYXW5Rlfvwdx30nHfzdmsMzEhvmOAG8du/zBgCULaQ37ExUzKnRYRZ+fb/Mqxp44FRUUSB4sKyYiqCo2QAihuR6fysmT1lLFfSn7488OSShCWCQryt9vqHZ5tJSUIBPs5zCNNuaYtPc9EZhHLvxGQt7OYIyDGhC82OtvW44xIn7Y9mjPClsXQixfKJWhMPFk/RM0dwVpySTgmhL46BpZWB6MyfUVghTO+XVgAA==) center/cover no-repeat" src="assets/ai/casa-1400.webp" srcset="assets/ai/casa-500.webp 500w, assets/ai/casa-960.webp 960w, assets/ai/casa-1400.webp 1122w" sizes="(max-width: 1023px) 100vw, 33vw" width="1122" height="1402" alt="Adulto midiéndose la presión en casa con baumanómetro digital y hoja de registro" loading="lazy" decoding="async" data-source="ai" data-subject="presión en casa"><span class="guide__num" aria-hidden="true">03</span><span class="guide__word">Registrar mi presión</span></figure>
           <p>Una plantilla para imprimir, sin crear cuenta.</p>
         </a>
       </div>
@@ -210,7 +211,7 @@
         <p class="signed"><strong>Dr. Julián Olvera</strong><span>Revisado en diciembre de 2026</span></p>
       </div>
       <figure class="knock span-6 start-7">
-        <img src="assets/ai/estetoscopios-1400.jpg" srcset="assets/ai/estetoscopios-500.jpg 500w, assets/ai/estetoscopios-960.jpg 960w, assets/ai/estetoscopios-1400.jpg 1400w" sizes="(max-width: 1023px) 100vw, 50vw" width="1400" height="1050" alt="Tres estetoscopios sobre una superficie verde salvia con sombras de hojas" loading="lazy" decoding="async" data-source="ai" data-subject="estetoscopios">
+        <img style="background:#DFEBE3 url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoYABIAPu1or1AppaSiqAqpMB2JZQDDNYwSa7qE+mluMyAJKM5AAPa5F+EmkAUkajMFTcAhi+PF02HyhEdMhQZAk6qRJH258bzLP5IBIdhH9fOru13mHv3RcuUeo5kIqaXJ0dIBIf1SK/vTwpfhwNOM6sdSyzDLjKiTrJwr1amQGAAA) center/cover no-repeat" src="assets/ai/estetoscopios-1400.webp" srcset="assets/ai/estetoscopios-500.webp 500w, assets/ai/estetoscopios-960.webp 960w, assets/ai/estetoscopios-1400.webp 1400w" sizes="(max-width: 1023px) 100vw, 50vw" width="1400" height="1050" alt="Tres estetoscopios sobre una superficie verde salvia con sombras de hojas" loading="lazy" decoding="async" data-source="ai" data-subject="estetoscopios">
         <p class="knock__word" aria-hidden="true">pregunta</p>
       </figure>
     </div>
@@ -251,7 +252,7 @@
         <p class="signed"><strong>Dr. Julián Olvera</strong><span>Revisado en diciembre de 2026</span></p>
       </div>
       <figure class="heart span-6 start-7">
-        <img src="assets/ai/corazon-1400.jpg" srcset="assets/ai/corazon-500.jpg 500w, assets/ai/corazon-960.jpg 960w, assets/ai/corazon-1400.jpg 1086w" sizes="(max-width: 1023px) 100vw, 40vw" width="1086" height="1448" alt="Modelo anatómico de un corazón sobre un escritorio con luz natural" loading="lazy" decoding="async" data-source="ai" data-subject="modelo de corazón">
+        <img style="background:#DFEBE3 url(data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAADQBQCdASoYACAAPu1mqk+ppSOiMBgIATAdiWgAuwQKJZSmkuCQJ8Zc+6iICJOyOWtlyJ2wTd9QAP7q1jp2wrtKfsLpN0R2tgVY36wUh5nUd+irQ0m6cBukBbgjxnT1vnvO0idAzForYP7114ms1Es+mqS4D3SzyWoToiIukoQuzI4/eoio3fk1iUy4RFzGQEjBXubMpGKhShlJw+1X7D30MasumksmttVSzOKU3+4JYfEc1fUATRtiz6lEDECi/6WwaOFm2PMtOlig4u8qDmSK48Bi/eSNAAA=) center/cover no-repeat" src="assets/ai/corazon-1400.webp" srcset="assets/ai/corazon-500.webp 500w, assets/ai/corazon-960.webp 960w, assets/ai/corazon-1400.webp 1086w" sizes="(max-width: 1023px) 100vw, 40vw" width="1086" height="1448" alt="Modelo anatómico de un corazón sobre un escritorio con luz natural" loading="lazy" decoding="async" data-source="ai" data-subject="modelo de corazón">
       </figure>
     </div>
   </section>
@@ -273,21 +274,21 @@
         <p class="tip">Mídete sentado tras 5 minutos de reposo, mañana y noche, con el brazo a la altura del corazón.</p>
         <div class="btn-row"><a class="btn btn--primary" href="registro-presion.html">Descargar la plantilla<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
       </div>
-      <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/ai/baumanometro-1400.jpg" srcset="assets/ai/baumanometro-500.jpg 500w, assets/ai/baumanometro-960.jpg 960w, assets/ai/baumanometro-1400.jpg 1400w" sizes="(max-width: 1023px) 100vw, 50vw" width="1400" height="1050" alt="Baumanómetro aneroide con perilla verde y brazalete azul petróleo sobre lino" loading="lazy" decoding="async" data-source="ai" data-subject="baumanómetro"></figure>
+      <figure class="develop span-6 start-7" data-moment="picture-develops"><img style="background:#DFEBE3 url(data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAABQBQCdASoYABIAPu1ur1IppiQiqAgBMB2JYwCw7ywTn4VNw0dGWGZazH2pT7EPRBBFcogA/negbwF002MWv0EidsmsRefXBCVFS0oHjl8lR1KqY3T7tmQtvYU4nYvk0A3CmIu7pAq/hNw0Ycx2r3W/TyhK4zpLYHg59P2Fwutt3DdbKAj72p9fPXKiqFXvVnTzkZAFChREd8fQZbhQQCkGrv+6H7qpXpEJy5TG7kIqbk6lkRNcFHrHb/TjYFLvYYoGceqXCngAAAAA) center/cover no-repeat" src="assets/ai/baumanometro-1400.webp" srcset="assets/ai/baumanometro-500.webp 500w, assets/ai/baumanometro-960.webp 960w, assets/ai/baumanometro-1400.webp 1400w" sizes="(max-width: 1023px) 100vw, 50vw" width="1400" height="1050" alt="Baumanómetro aneroide con perilla verde y brazalete azul petróleo sobre lino" loading="lazy" decoding="async" data-source="ai" data-subject="baumanómetro"></figure>
     </div>
   </section>
 
   <section class="section" id="queretaro" aria-labelledby="queretaro-h">
     <div class="wrap">
       <h2 id="queretaro-h">El consultorio, en Querétaro</h2>
-      <svg class="city" viewBox="0 0 1280 230" aria-hidden="true" focusable="false"><defs><pattern id="aqueducto" patternUnits="userSpaceOnUse" width="1280" height="230"><image href="assets/ai/acueducto-1400.jpg" x="0" y="-330" width="1280" height="720" preserveAspectRatio="xMidYMid slice"/></pattern></defs><text x="0" y="190" textLength="1272" lengthAdjust="spacingAndGlyphs" fill="url(#aqueducto)">Querétaro</text></svg>
+      <svg class="city" viewBox="0 0 1280 230" aria-hidden="true" focusable="false"><defs><pattern id="aqueducto" patternUnits="userSpaceOnUse" width="1280" height="230"><image href="assets/ai/acueducto-960.webp" x="0" y="-330" width="1280" height="720" preserveAspectRatio="xMidYMid slice"/></pattern></defs><text x="0" y="190" textLength="1272" lengthAdjust="spacingAndGlyphs" fill="url(#aqueducto)">Querétaro</text></svg>
       <div class="grid grid--top city-grid">
       <div class="city-row span-5">
         <div><h3>Primera vez</h3><p>Adultos que llegan por primera vez a consulta de cardiología.</p></div>
         <div><h3>Seguimiento de presión</h3><p>Control de presión arterial con tu registro de casa.</p></div>
         <div><h3>Consulta con tu familia</h3><p>Quien te acompaña también puede preguntar.</p></div>
       </div>
-        <figure class="city-photo span-6 start-7"><img src="assets/ai/calle-1400.jpg" srcset="assets/ai/calle-500.jpg 500w, assets/ai/calle-960.jpg 960w, assets/ai/calle-1400.jpg 1400w" sizes="(max-width: 1023px) 100vw, 58vw" width="1400" height="1050" alt="Calle del centro histórico de Querétaro con fachadas ocre y bugambilias" loading="lazy" decoding="async" data-source="ai" data-subject="Querétaro"></figure>
+        <figure class="city-photo span-6 start-7"><img style="background:#DFEBE3 url(data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAADQBQCdASoYABIAPu1or1AppaSiqAqpMB2JagCsL9ZBgBUBH2Ki38nIjcvGmhfE0ZPwWh+VbKEYAP6o07nrsIAXu/CcSvpY7OxrABLv2aoKZoiVg4Je5K5ROnOBYTNDTTXMPiVM55n+MMzoNt3sd2h5aDGMlMdZTshwJLgqlu8R/etKXw5wYsj5VcroHD7640GDuDY65x/1BGSe7Bkk6Sd2C9logf8JtKZw31CT3//0pn1t4nlBc/rnN7xjErSOLHbqBf6ZAAAAAA==) center/cover no-repeat" src="assets/ai/calle-1400.webp" srcset="assets/ai/calle-500.webp 500w, assets/ai/calle-960.webp 960w, assets/ai/calle-1400.webp 1400w" sizes="(max-width: 1023px) 100vw, 58vw" width="1400" height="1050" alt="Calle del centro histórico de Querétaro con fachadas ocre y bugambilias" loading="lazy" decoding="async" data-source="ai" data-subject="Querétaro"></figure>
       </div>
     </div>
   </section>
@@ -300,7 +301,7 @@
         <div><h2 id="close-h">Agendar consulta</h2><p class="t-lead">Escríbenos y te respondemos con un horario en Querétaro.</p></div>
         <a class="btn btn--primary" href="mailto:consulta@drolvera.example?subject=Agendar%20consulta">Agendar consulta<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media"><img src="assets/ai/cierre-1400.jpg" srcset="assets/ai/cierre-500.jpg 500w, assets/ai/cierre-960.jpg 960w, assets/ai/cierre-1400.jpg 1400w" sizes="100vw" width="1400" height="788" alt="Médico colocando el brazalete del baumanómetro en el brazo de un paciente, vista desde arriba" loading="lazy" decoding="async" data-source="ai" data-subject="toma de presión"></div>
+      <div class="close__media"><img style="background:#DFEBE3 url(data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JQBOgMY7RFrZIBwJLkBBPPrMYAN+NJAFB2R1LROb4tjsH6Z+MmRNsGw5IWACzBsSXnepbgZc8wZipvodgicOYhIVryzXEGgtX6VKKPIwMrvBJym4e7dOyuy778qy9CPDVW50fzDtMUx+p3MPgqFPEl0mlZjt9uorqujbI1+Rqlutq/wC/SM/CJC/AvVtk9IF9289+XZwsVSHTh6jRphrOAAA=) center/cover no-repeat" src="assets/ai/cierre-1400.webp" srcset="assets/ai/cierre-500.webp 500w, assets/ai/cierre-960.webp 960w, assets/ai/cierre-1400.webp 1400w" sizes="100vw" width="1400" height="788" alt="Médico colocando el brazalete del baumanómetro en el brazo de un paciente, vista desde arriba" loading="lazy" decoding="async" data-source="ai" data-subject="toma de presión"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
