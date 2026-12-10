@@ -101,6 +101,7 @@ main>section:not(.hero){padding:clamp(80px,11vh,120px) 0}
 .work:hover .browser{box-shadow:0 20px 44px rgba(15,23,42,.14)}
 .work:hover .shot img{transform:scale(1.025)}
 .work .meta{display:flex;justify-content:space-between;align-items:center;gap:16px}
+@media (min-width:768px){.grid .work:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 16px)}}
 .work h3{font-size:22px;font-weight:600}
 .work .kind{color:var(--muted);font-size:15px;margin-top:4px}
 .work .go{font-weight:600;color:var(--blue);white-space:nowrap;background:linear-gradient(var(--blue),var(--blue)) 0 100%/0 2px no-repeat;transition:background-size .25s var(--ease);padding:4px 0}
@@ -184,7 +185,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   <section id="trabajos">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Cuatro sitios, cuatro giros distintos</h2>
+        <h2>Cinco sitios, cinco giros distintos</h2>
         <p>Cada uno está en línea. Ábrelo y recórrelo como lo haría un cliente, en la computadora o en el celular.</p>
       </div>
       <div class="grid">
@@ -203,6 +204,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
         <a class="work" href="kairo-gym/" target="_blank" rel="noopener">
           <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="shot"><img src="bensa/img/kairo-gym.jpg" alt="Inicio de KAIRO: fachada del gimnasio iluminada de noche" width="1440" height="900" loading="lazy"></div></div>
           <div class="meta"><div><h3>KAIRO</h3><div class="kind">Gimnasio en Polanco, CDMX</div></div><span class="go">Ver sitio →</span></div>
+        </a>
+        <a class="work" href="dr-olvera/" target="_blank" rel="noopener">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="shot"><img src="bensa/img/dr-olvera.jpg" alt="Inicio del Dr. Julián Olvera: consultorio con luz natural junto a una ventana" width="1440" height="900" loading="lazy"></div></div>
+          <div class="meta"><div><h3>Dr. Julián Olvera</h3><div class="kind">Cardiólogo en Querétaro</div></div><span class="go">Ver sitio →</span></div>
         </a>
       </div>
     </div>

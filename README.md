@@ -8,6 +8,7 @@ La raíz (`index.html`) es el portafolio de Bensa Studio. Cada sitio vive en su 
 | [`torvela-padel/`](torvela-padel/) | Torvela Pádel Club · club de pádel en Aravaca, Madrid |
 | [`siete-umbrales/`](siete-umbrales/) | Siete Umbrales Viajes · agencia de viajes a las siete maravillas |
 | [`kairo-gym/`](kairo-gym/) | KAIRO · gimnasio en Polanco, CDMX |
+| [`dr-olvera/`](dr-olvera/) | Dr. Julián Olvera · cardiólogo en Querétaro |
 
 `bensa/` guarda el favicon y las capturas que usa el portafolio.
 
