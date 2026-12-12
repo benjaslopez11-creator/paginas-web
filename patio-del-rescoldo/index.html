@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patio del Rescoldo · Cena de seis tiempos en Oaxaca</title>
+<meta name="description" content="Menú de seis tiempos para veinticuatro comensales por noche, en una casa de patio del Centro Histórico de Oaxaca de Juárez. Cocina de brasa de la chef Inés Robles.">
+<meta property="og:title" content="Patio del Rescoldo · Oaxaca">
+<meta property="og:description" content="Seis tiempos, veinticuatro comensales, un patio encendido.">
+<meta property="og:image" content="assets/img/hero-patio.jpg">
+<meta name="theme-color" content="#1c1713">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Telón de entrada -->
+<div class="curtain" aria-hidden="true">
+  <div class="curtain__mark">
+    <svg viewBox="0 0 120 120" class="curtain__ring"><circle cx="60" cy="60" r="52"/></svg>
+    <span>Patio del Rescoldo</span>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <a href="#inicio" class="nav__logo" aria-label="Patio del Rescoldo, inicio">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30a16 16 0 0 1 32 0" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="30" r="4.2" fill="#d98b3a"/><path d="M20 8v6M9 13l3.5 4.5M31 13l-3.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span>Patio del <em>Rescoldo</em></span>
+  </a>
+  <nav class="nav__links" aria-label="Secciones">
+    <a href="#menu">Menú</a>
+    <a href="#historia">Historia</a>
+    <a href="#preparar">La cebolla</a>
+    <a href="#noche">El patio</a>
+    <a href="#como-llegar">Cómo llegar</a>
+  </nav>
+  <a href="#reservar" class="btn btn--clay nav__cta">Reservar mesa</a>
+  <button class="nav__burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <a href="#menu">Menú</a><a href="#historia">Historia</a><a href="#preparar">La cebolla</a><a href="#noche">El patio</a><a href="#como-llegar">Cómo llegar</a><a href="#reservar" class="btn btn--clay">Reservar mesa</a>
+</div>
+
+<main id="contenido">
+
+<!-- ============ 1. PORTADA + RUEDA DE PLATILLOS ============ -->
+<section class="wheel-sec" id="inicio">
+  <div class="wheel-sticky">
+    <div class="wheel-bg">
+      <img src="assets/img/hero-patio.webp" alt="El patio de la casa al anochecer, con las lámparas encendidas sobre las mesas" class="wheel-bg__img">
+      <div class="wheel-bg__shade"></div>
+    </div>
+    <canvas class="embers" data-embers aria-hidden="true"></canvas>
+
+    <!-- textos -->
+    <div class="wheel-copy">
+      <div class="wheel-panel is-active" data-panel="0">
+        <p class="eyebrow">Centro Histórico · Oaxaca de Juárez</p>
+        <h1 class="hero-title">Una cena de <em>seis tiempos</em> en un patio de Oaxaca</h1>
+        <p class="lead">Veinticuatro comensales por noche, cocina de brasa y un ingrediente de temporada servido de dos maneras.</p>
+        <div class="hero-actions">
+          <a href="#reservar" class="btn btn--clay btn--lg">Reservar mesa</a>
+          <a href="#menu" class="btn btn--ghost btn--lg">Ver el menú</a>
+        </div>
+        <p class="scroll-hint"><span></span>Baja para girar el menú</p>
+      </div>
+      <!-- paneles de platillo se inyectan por JS -->
+    </div>
+
+    <!-- la rueda -->
+    <div class="wheel" data-wheel aria-hidden="true">
+      <svg class="wheel__ring" viewBox="0 0 1000 1000">
+        <defs><path id="ringPath" d="M500,500 m-455,0 a455,455 0 1,1 910,0 a455,455 0 1,1 -910,0"/></defs>
+        <circle cx="500" cy="500" r="420" class="ring-line"/>
+        <circle cx="500" cy="500" r="490" class="ring-line ring-line--dash"/>
+        <g class="ring-ticks"></g>
+        <text class="ring-text"><textPath href="#ringPath">CEBOLLA DE RESCOLDO · TETELA DE HOJA SANTA · CALABAZA A LA BRASA · CALDO DE PIEDRA · PATO EN MOLE NEGRO · HELADO DE PEPITA · </textPath></text>
+      </svg>
+      <div class="wheel__dishes"></div>
+    </div>
+
+    <ol class="wheel-dots" aria-hidden="true"></ol>
+  </div>
+</section>
+<span id="menu" class="anchor-menu"></span>
+
+<!-- Banda de palabras -->
+<div class="band" aria-hidden="true">
+  <div class="band__track">
+    <span>Brasa</span><i>✦</i><span>Maíz nixtamalizado</span><i>✦</i><span>Barro negro</span><i>✦</i><span>Calabaza de Castilla</span><i>✦</i><span>Mezcal</span><i>✦</i><span>Hoja santa</span><i>✦</i><span>Chocolate de metate</span><i>✦</i>
+    <span>Brasa</span><i>✦</i><span>Maíz nixtamalizado</span><i>✦</i><span>Barro negro</span><i>✦</i><span>Calabaza de Castilla</span><i>✦</i><span>Mezcal</span><i>✦</i><span>Hoja santa</span><i>✦</i><span>Chocolate de metate</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ 2. HISTORIA ============ -->
+<section class="story" id="historia">
+  <div class="wrap story__grid">
+    <div class="story__media">
+      <figure class="story__big reveal-img"><img src="assets/img/historia-comal.webp" alt="Manos enterrando cebollas entre las brasas de un comal" loading="lazy"></figure>
+      <figure class="story__small reveal-img"><img src="assets/img/historia-manos.webp" alt="Las manos de la chef terminando un plato" loading="lazy"></figure>
+      <div class="story__stamp" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="stampPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#stampPath">DESDE EL COMAL DE LA ABUELA · OAXACA · </textPath></text></svg>
+        <span>1ª</span>
+      </div>
+    </div>
+    <div class="story__text">
+      <p class="eyebrow eyebrow--clay">Cómo empezó nuestra mesa</p>
+      <h2 class="story__title">Todo empezó con una cebolla <em>enterrada en las brasas</em></h2>
+      <p class="story__body reveal">En casa de mi abuela, después de levantar la comida, enterrábamos cebollas entre las brasas del comal. A la mañana siguiente las abríamos para el desayuno.</p>
+      <p class="story__body reveal">Cuando convertí aquel patio en comedor, la primera prueba de menú fue una de esas cebollas. Todavía abre la cena.</p>
+      <blockquote class="story__quote reveal">
+        «Quien sirve cada plato te cuenta de dónde vino y qué hicimos con él. Así se entiende nuestra cocina: desde la mesa.»
+        <cite><span class="sig">Inés Robles</span> Chef y fundadora</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. PREPARA LA CEBOLLA (scroll) ============ -->
+<section class="cook" id="preparar">
+  <div class="cook__sticky">
+    <canvas class="embers embers--cook" data-embers aria-hidden="true"></canvas>
+    <div class="cook__glow" aria-hidden="true"></div>
+    <div class="cook__head">
+      <p class="eyebrow eyebrow--ember">Prepárala con nosotros</p>
+      <h2 class="cook__title">La cebolla de <em>rescoldo</em></h2>
+    </div>
+
+    <ol class="cook__steps">
+      <li data-step="0"><span>01</span>El barro</li>
+      <li data-step="1"><span>02</span>La brasa</li>
+      <li data-step="2"><span>03</span>Se abre</li>
+      <li data-step="3"><span>04</span>Vinagre de piña</li>
+      <li data-step="4"><span>05</span>Hierbas</li>
+      <li data-step="5"><span>06</span>La tortilla</li>
+    </ol>
+
+    <div class="cook__stage" aria-hidden="true">
+      <div class="cook__shadow"></div>
+      <img class="layer l-plate" src="assets/img/b-plato.webp" alt="">
+      <img class="layer l-onion" src="assets/img/b-cebolla-entera.webp" alt="">
+      <img class="layer l-onion-open" src="assets/img/b-cebolla-abierta.webp" alt="">
+      <div class="layer l-drops"></div>
+      <img class="layer l-herbs" src="assets/img/b-hierbas.webp" alt="">
+      <img class="layer l-tortilla" src="assets/img/b-tortillas.webp" alt="">
+      <img class="layer l-final" src="assets/img/d1-cebolla.webp" alt="">
+      <div class="cook__steam"><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="cook__captions">
+      <div class="cook__cap" data-cap="0"><h3>Un plato de barro negro</h3><p>Hecho a mano en San Bartolo Coyotepec. Guarda el calor como el comal.</p></div>
+      <div class="cook__cap" data-cap="1"><h3>Una noche entre las brasas</h3><p>La cebolla entera se entierra en el rescoldo y se cuece lento, con su piel.</p></div>
+      <div class="cook__cap" data-cap="2"><h3>Se abre en la mesa</h3><p>Por dentro queda dulce, suave y con su propio jugo.</p></div>
+      <div class="cook__cap" data-cap="3"><h3>Unas gotas de vinagre de piña</h3><p>Fermentado en casa. Le da la acidez que equilibra el humo.</p></div>
+      <div class="cook__cap" data-cap="4"><h3>Hierbas del patio</h3><p>Pápalo, cilantro criollo y flor de cebollín, cortados al momento.</p></div>
+      <div class="cook__cap" data-cap="5"><h3>Una tortilla recién hecha</h3><p>Maíz criollo nixtamalizado y torteado en el comal, al lado de tu mesa.</p></div>
+      <div class="cook__cap cook__cap--final" data-cap="6"><h3>Así abre cada cena</h3><p>El primer tiempo, desde la primera prueba de menú.</p><a href="#reservar" class="btn btn--clay">Reservar mesa</a></div>
+    </div>
+
+    <div class="cook__progress" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+<!-- ============ 4. UN INGREDIENTE, DOS MANERAS ============ -->
+<section class="twoways" id="temporada">
+  <div class="twoways__sticky">
+    <div class="twoways__head">
+      <p class="eyebrow eyebrow--clay">Ingrediente de temporada · Invierno</p>
+      <h2 class="twoways__title">Una calabaza, <em>dos tiempos</em></h2>
+      <p class="twoways__lead">Cada temporada elegimos un ingrediente y lo servimos de dos maneras a lo largo del menú.</p>
+    </div>
+    <div class="twoways__stage">
+      <div class="tw tw--left">
+        <img src="assets/img/d3-calabaza.webp" alt="Calabaza de Castilla asada a la brasa, servida en plato de barro" loading="lazy">
+        <div class="tw__label"><span class="tw__tag">Salado · 3er tiempo</span><h3>La pulpa, a la brasa</h3><p>Asada lento, con crema de pepita y chile pasilla.</p></div>
+      </div>
+      <div class="tw tw--center">
+        <img src="assets/img/calabaza.webp" alt="Calabaza de Castilla abierta, con sus semillas" loading="lazy">
+      </div>
+      <div class="tw tw--right">
+        <img src="assets/img/d6-helado.webp" alt="Helado de pepita tostada con chocolate de metate" loading="lazy">
+        <div class="tw__label"><span class="tw__tag">Dulce · 6º tiempo</span><h3>Las semillas, en el helado</h3><p>Tostadas en comal y molidas para el postre.</p></div>
+      </div>
+      <svg class="tw__lines" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M500,200 C380,200 330,200 230,200" /><path d="M500,200 C620,200 670,200 770,200" />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. LA NOCHE EN EL PATIO ============ -->
+<section class="night" id="noche">
+  <div class="wrap">
+    <div class="night__head">
+      <p class="eyebrow eyebrow--ember">La noche en el patio</p>
+      <h2 class="night__title">Así se vive una cena <em>en el Rescoldo</em></h2>
+    </div>
+    <div class="mosaic">
+      <figure class="tile tile--a reveal-img"><img src="assets/img/mesa-patio.webp" alt="Mesas del patio iluminadas con velas y lámparas" loading="lazy"><figcaption><span>19:30</span>Se encienden las lámparas</figcaption></figure>
+      <figure class="tile tile--b reveal-img"><img src="assets/img/mercado.webp" alt="Chiles secos y maíz criollo en un mercado de Oaxaca" loading="lazy"><figcaption><span>De mañana</span>Compramos en el mercado</figcaption></figure>
+      <figure class="tile tile--c reveal-img"><img src="assets/img/comal.webp" alt="Tortillas inflándose sobre el comal de barro" loading="lazy"><figcaption><span>Al momento</span>Tortillas del comal</figcaption></figure>
+      <figure class="tile tile--d reveal-img"><img src="assets/img/mezcal.webp" alt="Copitas de mezcal servidas con naranja y sal de gusano" loading="lazy"><figcaption><span>Maridaje</span>Mezcales de productores pequeños</figcaption></figure>
+      <figure class="tile tile--e reveal-img"><img src="assets/img/d5-mole.webp" alt="Pato en mole negro con ajonjolí" loading="lazy"><figcaption><span>5º tiempo</span>Mole negro de tres días</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. ANTES DE RESERVAR ============ -->
+<section class="facts" id="antes">
+  <div class="wrap">
+    <div class="facts__head">
+      <p class="eyebrow eyebrow--clay">Antes de elegir fecha</p>
+      <h2 class="facts__title">Lo que necesitas saber</h2>
+    </div>
+    <div class="facts__grid">
+      <div class="fact reveal"><span class="fact__num" data-count="6">6</span><h3>Tiempos</h3><p>Un menú de temporada que cambia con el ingrediente elegido.</p></div>
+      <div class="fact reveal"><span class="fact__num" data-count="24">24</span><h3>Comensales</h3><p>Por noche, en una sola entrada. Mesas para 2 a 8 personas.</p></div>
+      <div class="fact reveal"><span class="fact__num" data-assumed>2 h 30</span><h3>De cena</h3><p>Aproximadamente. Sin prisa entre tiempos.</p></div>
+      <div class="fact reveal"><span class="fact__num" data-assumed>$1,650</span><h3>MXN por persona</h3><p>Maridaje de mezcal o sin alcohol: $750 adicionales.</p></div>
+    </div>
+    <div class="diet">
+      <div class="diet__img reveal-img"><img src="assets/img/d2-tetela.webp" alt="Tetela de frijol negro con hoja santa" loading="lazy"></div>
+      <div class="diet__text">
+        <h3 class="diet__title">Restricciones alimentarias</h3>
+        <p>Adaptamos el menú completo si nos avisas al reservar.</p>
+        <ul class="diet__list">
+          <li>Vegetariano</li>
+          <li>Sin gluten</li>
+          <li>Sin lácteos</li>
+          <li>Alergias a semillas o frutos secos</li>
+          <li>Sin pescado ni mariscos</li>
+        </ul>
+        <p class="diet__note">El menú vegano requiere 48 horas de aviso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. CÓMO LLEGAR ============ -->
+<section class="visit" id="como-llegar">
+  <div class="wrap visit__grid">
+    <figure class="visit__photo reveal-img"><img src="assets/img/fachada.webp" alt="Calle del Centro Histórico de Oaxaca con fachadas de colores y la puerta de madera de la casa" loading="lazy"></figure>
+    <div class="visit__info">
+      <p class="eyebrow eyebrow--clay">Cómo llegar</p>
+      <h2 class="visit__address">Centro Histórico<br><em>Oaxaca de Juárez</em></h2>
+      <p class="visit__lead">Una casa de patio a pocas calles del Zócalo. Toca el timbre de la puerta de madera.</p>
+      <div class="hours" data-assumed>
+        <div class="hours__row"><span>Miércoles a domingo</span><b>19:30 – 22:30</b></div>
+        <div class="hours__row"><span>Puertas abiertas</span><b>19:00</b></div>
+        <div class="hours__row hours__row--off"><span>Lunes y martes</span><b>Cerrado</b></div>
+      </div>
+      <div class="visit__map">
+        <iframe title="Mapa del Centro Histórico de Oaxaca de Juárez" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-96.7330%2C17.0560%2C-96.7180%2C17.0680&amp;layer=mapnik"></iframe>
+      </div>
+      <a class="btn btn--dark" href="https://www.google.com/maps/search/?api=1&query=Centro+Hist%C3%B3rico+Oaxaca+de+Ju%C3%A1rez" target="_blank" rel="noopener">Ver la zona en el mapa</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. RESERVAR ============ -->
+<section class="book" id="reservar">
+  <div class="book__bg"><img src="assets/img/mesa-patio.webp" alt="" loading="lazy"></div>
+  <div class="wrap book__grid">
+    <div class="book__intro">
+      <p class="eyebrow eyebrow--ember">Reservaciones</p>
+      <h2 class="book__title">Reserva tu mesa <em>en el patio</em></h2>
+      <p>Abrimos reservas con 60 días de anticipación. Confirmamos por correo en menos de 24 horas.</p>
+      <ul class="book__bullets">
+        <li>Una sola entrada a las 19:30</li>
+        <li>De 2 a 8 personas por mesa</li>
+        <li>Grupos de más de 8: escríbenos</li>
+      </ul>
+    </div>
+    <form class="book__form" id="booking" novalidate>
+      <fieldset class="field">
+        <legend>Elige la noche</legend>
+        <div class="dates" id="dates" role="radiogroup" aria-label="Fecha de la cena"></div>
+        <p class="field__err" data-err="date"></p>
+      </fieldset>
+      <div class="field">
+        <span class="field__label" id="guests-label">Comensales</span>
+        <div class="stepper" role="group" aria-labelledby="guests-label">
+          <button type="button" data-step="-1" aria-label="Quitar un comensal">−</button>
+          <output id="guests" aria-live="polite">2</output>
+          <button type="button" data-step="1" aria-label="Agregar un comensal">+</button>
+        </div>
+      </div>
+      <div class="field-row">
+        <label class="field"><span class="field__label">Nombre</span><input name="nombre" autocomplete="name" required><span class="field__err" data-err="nombre"></span></label>
+        <label class="field"><span class="field__label">Correo</span><input name="correo" type="email" autocomplete="email" required><span class="field__err" data-err="correo"></span></label>
+      </div>
+      <fieldset class="field">
+        <legend>Restricciones</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="dieta" value="vegetariano"><span>Vegetariano</span></label>
+          <label><input type="checkbox" name="dieta" value="sin gluten"><span>Sin gluten</span></label>
+          <label><input type="checkbox" name="dieta" value="sin lácteos"><span>Sin lácteos</span></label>
+          <label><input type="checkbox" name="dieta" value="alergias"><span>Alergias</span></label>
+          <label><input type="checkbox" name="maridaje" value="si"><span>Con maridaje</span></label>
+        </div>
+      </fieldset>
+      <label class="field"><span class="field__label">¿Celebran algo?</span><textarea name="nota" rows="2" placeholder="Cumpleaños, aniversario, alergias específicas…"></textarea></label>
+      <button class="btn btn--clay btn--lg btn--block" type="submit">Solicitar reservación</button>
+      <div class="book__ok" hidden>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+        <h3>Solicitud recibida</h3>
+        <p data-summary></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p class="foot__logo">Patio del <em>Rescoldo</em></p>
+      <p class="foot__sign">Inés Robles · Chef y fundadora</p>
+    </div>
+    <div class="foot__cols">
+      <div><h4>Visítanos</h4><p>Centro Histórico<br>Oaxaca de Juárez</p></div>
+      <div><h4>Horario</h4><p>Mié a dom · 19:30</p></div>
+      <div><h4>Escríbenos</h4><p><a href="mailto:reservas@patiodelrescoldo.example">reservas@patiodelrescoldo.example</a></p></div>
+    </div>
+  </div>
+  <div class="wrap foot__base"><span>© 2026 Patio del Rescoldo</span><a href="#inicio">Volver arriba ↑</a></div>
+</footer>
+
+<a href="#reservar" class="mobile-cta btn btn--clay">Reservar mesa</a>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -9,6 +9,7 @@ La raíz (`index.html`) es el portafolio de Bensa Studio. Cada sitio vive en su 
 | [`siete-umbrales/`](siete-umbrales/) | Siete Umbrales Viajes · agencia de viajes a las siete maravillas |
 | [`kairo-gym/`](kairo-gym/) | KAIRO · gimnasio en Polanco, CDMX |
 | [`dr-olvera/`](dr-olvera/) | Dr. Julián Olvera · cardiólogo en Querétaro |
+| [`patio-del-rescoldo/`](patio-del-rescoldo/) | Patio del Rescoldo · restaurante de cocina oaxaqueña en Oaxaca |
 
 `bensa/` guarda el favicon y las capturas que usa el portafolio.
 
